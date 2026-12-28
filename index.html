@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palinofky — Simple software. Useful ideas.</title>
+  <meta name="description" content="Palinofky — independent software creator building fast, lightweight, and practical applications." />
+  <meta name="theme-color" content="#0A0C10" />
+
+  <!-- Open Graph metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://palinofky.github.io/" />
+  <meta property="og:title" content="Palinofky" />
+  <meta property="og:description" content="Simple software. Useful ideas. No unnecessary complexity." />
+  <meta property="og:image" content="./palinofky-banner.png" />
+  <meta property="og:site_name" content="Palinofky" />
+
+  <!-- Favicon — uncomment after adding the logo file -->
+  <!-- <link rel="icon" type="image/png" href="./palinofky-logo.png"> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Palinof<span class="nav-brand-accent">ky</span></a>
+      <div class="nav-links-group">
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#noteblock">NoteBlock</a>
+          <a href="index.html#subshelf">SubShelf</a>
+          <a href="index.html#antibait">AntiBait</a>
+          <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="nav-tagline">SIMPLE FUNCTIONAL PRIVATE</div>
+      </div>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <section id="projects" class="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="card-grid">
+
+        <!-- NoteBlock -->
+        <article class="card" id="noteblock">
+          <a href="noteblock.html" class="card-link-overlay" aria-label="View NoteBlock details"></a>
+          <div class="card-logo">
+            <img src="./palinofky-logo.png" alt="" class="site-image" data-placeholder />
+            <span class="image-fallback">Logo</span>
+          </div>
+          <h3>NoteBlock</h3>
+          <p class="card-description">Cross-platform desktop note-taking application built with Tauri.</p>
+          <div class="card-links">
+            <a href="https://palinofky.gumroad.com/l/NoteBlock" class="btn btn-primary" target="_blank" rel="noopener">Download on Gumroad</a>
+            <a href="https://palinofky.itch.io/noteblock" class="btn btn-outline" target="_blank" rel="noopener">Download on itch.io</a>
+          </div>
+        </article>
+
+        <!-- SubShelf -->
+        <article class="card" id="subshelf">
+          <a href="subshelf.html" class="card-link-overlay" aria-label="View SubShelf details"></a>
+          <div class="card-logo">
+            <img src="./palinofky-logo.png" alt="" class="site-image" data-placeholder />
+            <span class="image-fallback">Logo</span>
+          </div>
+          <h3>SubShelf</h3>
+          <p class="card-description">Firefox browser extension for organizing subscribed YouTube channels into categories.</p>
+          <p class="card-status">Upcoming</p>
+          <p class="card-note">Build and distribution are not ready yet. A download link will be added later.</p>
+        </article>
+
+        <!-- AntiBait -->
+        <article class="card" id="antibait">
+          <a href="antibait.html" class="card-link-overlay" aria-label="View AntiBait details"></a>
+          <div class="card-logo">
+            <img src="./palinofky-logo.png" alt="" class="site-image" data-placeholder />
+            <span class="image-fallback">Logo</span>
+          </div>
+          <h3>AntiBait</h3>
+          <p class="card-description">Firefox browser extension designed to reduce clickbait.</p>
+          <ul class="card-features">
+            <li>Summarizes long articles.</li>
+            <li>Provides an immediate answer to the question implied by an article&rsquo;s headline.</li>
+            <li>Helps you understand what an article is actually about without reading the entire text.</li>
+          </ul>
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/antibait-summarizer/" class="btn btn-primary" target="_blank" rel="noopener">Get on Firefox Add-ons</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="support">
+    <div class="container support-content">
+      <h2>Support independent development</h2>
+      <p>If you find my projects useful, consider supporting their development.</p>
+      <a href="[KO-FI-URL]" class="btn btn-primary" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </div>
+  </section>
+
+  <section class="banner-section">
+    <div class="banner-container">
+      <img src="./palinofky-banner.png" alt="Palinofky banner" class="site-image banner-image" data-placeholder />
+      <span class="image-fallback">Banner placeholder</span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Palinofky</p>
+      <div class="footer-links">
+        <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+        <a href="[KO-FI-URL]" target="_blank" rel="noopener">Ko-fi</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/theme.js"></script>
+</body>
+</html>
