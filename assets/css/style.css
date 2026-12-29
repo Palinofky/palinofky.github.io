@@ -17,7 +17,7 @@
   --color-primary: #4A91F2;
   --color-primary-hover: #469AFB;
 
-  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-size-base: 1rem;
   --line-height: 1.6;
   --radius: 6px;
@@ -162,10 +162,12 @@ ul {
   font-size: 0.95rem;
   padding: 0.4rem 0;
   border-bottom: 2px solid transparent;
+  transition: color var(--transition), transform var(--transition);
 }
 
 .nav-links a:hover {
-  color: var(--color-text-primary);
+  color: var(--color-primary);
+  transform: scale(1.05);
 }
 
 .nav-links-group {
@@ -181,9 +183,8 @@ ul {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  text-align: center;
+  width: 100%;
 }
 
 /* Card overlay link (makes whole card clickable) */
@@ -201,6 +202,11 @@ ul {
 .card-links {
   position: relative;
   z-index: 2;
+}
+
+.card-links a {
+  position: relative;
+  z-index: 3;
 }
 
 .card-logo {
@@ -570,6 +576,126 @@ ul {
   margin-bottom: 0;
 }
 
+/* Hamburger menu toggle */
+.nav-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+}
+
+.nav-menu-icon {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text-primary);
+  position: relative;
+  transition: background var(--transition);
+}
+
+.nav-menu-icon::before,
+.nav-menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text-primary);
+  transition: transform var(--transition);
+}
+
+.nav-menu-icon::before {
+  top: -7px;
+}
+
+.nav-menu-icon::after {
+  bottom: -7px;
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon {
+  background: transparent;
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon::before {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon::after {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Responsive nav: hamburger menu on small widths */
+@media (max-width: 480px) {
+  .nav-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links-group {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+    padding: 1rem;
+    z-index: 40;
+  }
+
+  .nav-links-group.open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .nav-links a {
+    padding: 0.75rem 0;
+    border-bottom: none;
+    text-align: center;
+    width: 100%;
+    display: block;
+    font-size: 1rem;
+  }
+
+  .nav-tagline {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .theme-toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .nav-links a:hover {
+    transform: none;
+  }
+}
+
 /* Responsive */
 @media (max-width: 640px) {
   .brand-inner {
@@ -578,6 +704,26 @@ ul {
   }
   .brand-text {
     text-align: center;
+  }
+
+  .app-page {
+    padding: 2rem 1rem;
+  }
+
+  .app-page h1 {
+    font-size: 2rem;
+  }
+
+  .projects {
+    padding: 2rem 0;
+  }
+
+  .card-grid {
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem;
   }
 }
 

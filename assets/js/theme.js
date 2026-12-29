@@ -38,6 +38,38 @@
     setTheme(next);
   });
 
+  // Mobile hamburger menu toggle
+  var menuToggle = document.querySelector('.nav-menu-toggle');
+  var menuGroup = document.querySelector('.nav-links-group');
+
+  if (menuToggle && menuGroup) {
+    menuToggle.addEventListener('click', function () {
+      var isOpen = menuGroup.classList.contains('open');
+      menuGroup.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', !isOpen);
+    });
+
+    // Close menu when a nav link is clicked
+    menuGroup.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menuGroup.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function (event) {
+      if (
+        menuGroup.classList.contains('open') &&
+        !menuToggle.contains(event.target) &&
+        !menuGroup.contains(event.target)
+      ) {
+        menuGroup.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   // Hide broken image placeholders and show fallback text when image files are missing
   document.querySelectorAll('img[data-placeholder]').forEach(function (img) {
     var fallback = img.nextElementSibling;
