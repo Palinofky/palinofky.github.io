@@ -1,31 +1,43 @@
 # Palinofky website
 
-Official website of Palinofky, an indie app creator.
-Hosted on GitHub Pages: https://palinofky.github.io
-
-## Apps
-- NoteBlock
-- SubShelf
-- AntiBait
-
-More apps will be added later, so adding one must be easy.
+Static HTML/CSS/JS site for Palinofky (indie app creator). Hosted on GitHub Pages: https://palinofky.github.io
 
 ## Tech
 - Plain HTML and CSS, no frameworks, no build step.
-- Use JavaScript only when really needed (e.g. theme toggle).
+- JavaScript only for theme toggle (`assets/js/theme.js`).
 - `index.html` must be in the repository root.
-- Use relative links.
+- Use relative links everywhere (no leading slashes).
 
-## Design
-- Dark mode is the default. Add a toggle for light mode and remember the choice.
-- Mobile-first and responsive.
-- Clean and simple, with readable contrast.
+## Files
+- `index.html` — home page with app cards
+- `noteblock.html`, `subshelf.html`, `antibait.html` — per-app detail pages
+- `assets/css/style.css` — shared stylesheet; all colors are CSS custom properties in `:root` (dark) and `[data-theme="light"]`
+- `assets/js/theme.js` — dark/light toggle, remembers choice in `localStorage`
+- Repo images: `assets/images/palinofky-logo.png`, `assets/images/palinofky-banner.png`, `assets/images/palinofky-favicon-*.png` (do not modify or analyze)
 
-## Content
-- All website content, code comments and commit messages in English.
-- Each app has a card on the home page and its own privacy policy page.
-- Never invent features, links, prices or privacy claims. Ask me if something is missing.
+## Conventions
+- Dark mode is default. Light mode via `data-theme="light"` on `<html>`.
+- Brand colors are centralized as CSS variables — do not hardcode hex values in components.
+- Each app card links to its own HTML page; whole card is clickable via `.card-link-overlay`.
+- App logo (`./palinofky-logo.png`) appears at top of each card.
+- Banner (`./palinofky-banner.png`) sits right before `<footer>` on every page.
+- Privacy placeholder text on each app page — never invent data-collection, tracking, or legal claims.
+- Ko-fi URL is `[KO-FI-URL]` placeholder — replace when provided.
+- Favicon `<link>` is commented out in all pages; uncomment after adding the logo.
+- No license text in footer (licenses apply per-app, not to the site).
+- Copyright: `© 2026 Palinofky` — no personal names.
 
-## Safety
-- The repository is public. Never commit passwords, API keys or personal data.
+## Content rules
+- All content, code comments, commit messages in English.
+- Never invent features, links, prices, or privacy claims — ask if something is missing.
 - This is a showcase site: no payments or checkout.
+- Repository is public: never commit passwords, API keys, or personal data.
+
+## Adding a new app
+1. Create `<appname>.html` modeled on `noteblock.html` (nav, banner, app content, privacy placeholder, footer).
+2. Add a card to `index.html#projects` with `./palinofky-logo.png`, title, description, and an overlay link to `<appname>.html`.
+3. Add nav link if desired.
+
+## Deployment
+- GitHub Pages. No build step — push HTML/CSS/JS as-is.
+- Do not commit, push, or publish without explicit approval.
