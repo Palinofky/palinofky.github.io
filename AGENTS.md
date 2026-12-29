@@ -11,10 +11,10 @@ Static HTML/CSS/JS site for Palinofky (indie app creator). Hosted on GitHub Page
 
 ## Files
 - `index.html` — home page with app cards
-- `noteblock.html`, `subshelf.html`, `antibait.html` — per-app detail pages
+- `noteblock.html`, `subshelf.html`, `antibait.html` — per-app detail pages (noteblock.html includes carousel screenshot gallery and full privacy policy)
 - `assets/css/style.css` — shared stylesheet; all colors are CSS custom properties in `:root` (dark) and `[data-theme="light"]`
 - `assets/js/theme.js` — dark/light toggle, remembers choice in `localStorage`
-- Repo images: `assets/images/palinofky-logo.png`, `assets/images/palinofky-banner.png`, `assets/images/palinofky-favicon-*.png` (do not modify or analyze)
+- Repo images: `assets/images/palinofky-logo.png`, `assets/images/palinofky-banner.png`, `assets/images/palinofky-favicon-*.png`, `assets/images/noteblock-*.jpg` (do not modify or analyze)
 
 ## Conventions
 - Dark mode is default. Light mode via `data-theme="light"` on `<html>`.
@@ -24,7 +24,7 @@ Static HTML/CSS/JS site for Palinofky (indie app creator). Hosted on GitHub Page
 - Banner (`assets/images/palinofky-banner.png`) sits right before `<footer>` on every page.
 - Favicons: `assets/images/palinofky-favicon-32.png`, `-64.png`, `-512.png`, plus `apple-touch-icon` — active links in all pages.
 - Ko-fi URL: `https://ko-fi.com/palinofky` (used in support section and footer).
-- Privacy placeholder text on each app page — never invent data-collection, tracking, or legal claims.
+- Privacy policy source: `assets/NoteBlock/PRIVACY.md` (content published on `noteblock.html`). For other apps, never invent data-collection, tracking, or legal claims — use placeholder text until real content is provided.
 - No license text in footer (licenses apply per-app, not to the site).
 - Copyright: `© 2026 Palinofky` — no personal names.
 - Header nav links point directly to app pages (`noteblock.html`, `subshelf.html`, `antibait.html`), not anchor sections.

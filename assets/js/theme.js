@@ -96,4 +96,48 @@
       showFallback();
     }
   });
+
+  // Carousel gallery
+  var carouselTrack = document.querySelector('.carousel-track');
+  var carouselSlides = document.querySelectorAll('.carousel-slide');
+  var carouselDots = document.querySelectorAll('.carousel-dot');
+  var carouselPrev = document.querySelector('.carousel-prev');
+  var carouselNext = document.querySelector('.carousel-next');
+
+  if (carouselTrack && carouselSlides.length > 0) {
+    var currentIndex = 0;
+
+    function goToSlide(index) {
+      if (index < 0) {
+        index = carouselSlides.length - 1;
+      } else if (index >= carouselSlides.length) {
+        index = 0;
+      }
+      currentIndex = index;
+      carouselTrack.style.transform = 'translateX(-' + currentIndex * 33.333 + '%)';
+
+      carouselDots.forEach(function (dot, i) {
+        if (i === currentIndex) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    carouselPrev.addEventListener('click', function () {
+      goToSlide(currentIndex - 1);
+    });
+
+    carouselNext.addEventListener('click', function () {
+      goToSlide(currentIndex + 1);
+    });
+
+    carouselDots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var idx = parseInt(dot.getAttribute('data-index'), 10);
+        goToSlide(idx);
+      });
+    });
+  }
 })();
