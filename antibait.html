@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://palinofky.github.io/antibait.html" />
   <meta property="og:title" content="AntiBait — Palinofky" />
   <meta property="og:description" content="Firefox browser extension designed to reduce clickbait." />
-  <meta property="og:image" content="https://palinofky.github.io/assets/images/palinofky-banner.png" />
+  <meta property="og:image" content="https://palinofky.github.io/assets/images/AntiBait-main-menu-1.jpg" />
   <meta property="og:site_name" content="Palinofky" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/palinofky-favicon-32.png">
@@ -35,7 +35,7 @@
           <a href="noteblock.html">NoteBlock</a>
           <a href="subshelf.html">SubShelf</a>
           <a href="antibait.html">AntiBait</a>
-          <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Palinofky" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="nav-tagline">SIMPLE | FUNCTIONAL | PRIVATE</div>
       </div>
@@ -63,10 +63,18 @@
 
       <section class="app-screenshots">
         <h2>Screenshots</h2>
-        <p class="placeholder-notice"><strong>Placeholder:</strong> Application screenshots will be added here.</p>
-        <div class="screenshot-grid">
-          <div class="screenshot-placeholder">
-            <span class="image-fallback">Screenshot placeholder</span>
+        <div class="carousel">
+          <div class="carousel-track">
+            <img src="assets/images/AntiBait-main-menu-1.jpg" alt="AntiBait main menu" class="carousel-slide" />
+            <img src="assets/images/AntiBait-main-menu-2.png" alt="AntiBait main menu variant" class="carousel-slide" />
+            <img src="assets/images/AntiBait-small-menu.jpg" alt="AntiBait small menu" class="carousel-slide" />
+          </div>
+          <button class="carousel-btn carousel-prev" aria-label="Previous screenshot">&#10094;</button>
+          <button class="carousel-btn carousel-next" aria-label="Next screenshot">&#10095;</button>
+          <div class="carousel-dots">
+            <button class="carousel-dot" aria-label="Slide 1" data-index="0"></button>
+            <button class="carousel-dot" aria-label="Slide 2" data-index="1"></button>
+            <button class="carousel-dot" aria-label="Slide 3" data-index="2"></button>
           </div>
         </div>
       </section>
@@ -78,8 +86,217 @@
 
       <section class="app-privacy">
         <h2>Privacy Policy</h2>
-        <p class="placeholder-notice"><strong>Placeholder:</strong> This privacy policy is not yet complete. The actual content will be added later.</p>
-        <p>No data collection, tracking, storage, or privacy practices are described in this placeholder.</p>
+        <div class="privacy-summary">
+          <h3>AntiBait — Privacy Policy at a glance</h3>
+          <p><strong>Last updated:</strong> 29 December 2026 | <strong>Platform:</strong> Firefox (Manifest V3) | <strong>Developer:</strong> Palinofky</p>
+          <p>AntiBait is a Firefox extension that summarizes articles and YouTube videos using an AI provider <strong>you choose and pay for</strong> with your own API key. <strong>No backend server</strong> — the developer operates no service that receives your data. Nothing you read, write, or summarize is sent to the AntiBait developer.</p>
+          <p><strong>What we store locally:</strong> Settings, API keys, and summary cache (max 100 entries, 24-hour expiry). <strong>What we send to AI providers (only when you ask):</strong> Article text, title, URL, and your API key. <strong>What we never collect:</strong> No analytics, no tracking, no accounts, no data sent to developer.</p>
+        </div>
+        <button class="privacy-toggle" data-target="antibait-privacy-full" aria-expanded="false" aria-controls="antibait-privacy-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          <span class="privacy-toggle-text">Show full policy</span>
+        </button>
+        <div class="privacy-full" id="antibait-privacy-full">
+          <p><strong>Last updated:</strong> 29 December 2026</p>
+
+          <p>AntiBait is a Firefox extension for Firefox desktop and Firefox for Android. It reads an article or YouTube video <strong>you choose</strong> and summarizes it using an AI provider <strong>you select and pay for</strong>, with your own API key.</p>
+
+          <p>AntiBait has no backend server. The developer operates no service that receives your data. Nothing you read, write, or summarize is sent to the AntiBait developer.</p>
+
+          <p>This policy explains what the extension stores on your device, what it sends to third parties, and what it never collects. It is written from the extension's source code.</p>
+
+          <h3>1. Who we are</h3>
+          <p>AntiBait is an independent Firefox extension. There is no company, no backend server, and no account. The developer operates no service that receives your data.</p>
+          <p>Developer contact: palinofky@gmail.com</p>
+
+          <h3>2. What AntiBait does</h3>
+          <p>AntiBait extracts the readable text of a web article (or the transcript of a YouTube video) and sends it to an AI provider you chose in the settings, together with a system prompt. The provider returns a short summary, which AntiBait shows to you in an overlay on the page.</p>
+          <p>You choose one of three providers:</p>
+          <ul>
+            <li><strong>Google Gemini</strong> — your Gemini API key, sent to <code>generativelanguage.googleapis.com</code></li>
+            <li><strong>Anthropic Claude</strong> — your Claude API key, sent to <code>api.anthropic.com</code></li>
+            <li><strong>OpenAI-compatible</strong> — your API key for any OpenAI-compatible endpoint (OpenAI, DeepSeek, Groq, OpenRouter, Mistral, local Ollama, etc.), sent to the Base URL you enter</li>
+          </ul>
+          <p>The extension only acts when you explicitly trigger it — clicking a shield badge, the floating button, the context menu, or "Summarize this page" — and only after you have saved an API key. Extracted text shown inside the extension (for example a short preview during testing) stays within the extension and is not transmitted unless you request a summary.</p>
+
+          <h3>3. Data stored on your device (local only)</h3>
+          <p>All data is stored with <code>browser.storage.local</code> on your device. It never leaves your device unless you trigger a summary, translation, connection test, or model refresh (see section 4).</p>
+
+          <h4>3.1 Settings</h4>
+          <p>The following settings are stored locally:</p>
+          <ul>
+            <li>Chosen provider (Gemini, Claude, or OpenAI-compatible)</li>
+            <li>Your API key for each provider (stored separately per provider, so switching providers never mixes credentials)</li>
+            <li>Chosen model per provider (Gemini model, Claude model, OpenAI-compatible model)</li>
+            <li>The OpenAI-compatible Base URL you entered</li>
+            <li>Summary style preset (short / default / detailed)</li>
+            <li>Custom prompt instructions (up to 2,000 characters)</li>
+            <li>Target language for the Translate button</li>
+            <li>Source languages to keep as-is</li>
+            <li>Whether inline badges and the floating button are shown</li>
+          </ul>
+
+          <h4>3.2 Summary cache</h4>
+          <p>When a summary is created, AntiBait stores a cache entry locally so the same article is sent only once:</p>
+          <ul>
+            <li>The page URL (normalized — see below)</li>
+            <li>The page title</li>
+            <li>The generated summary text</li>
+            <li>The provider and model that produced it</li>
+            <li>Whether the source was detected as paywalled</li>
+            <li>Creation timestamp</li>
+            <li>A hash (fingerprint) of the prompt settings that produced the summary</li>
+          </ul>
+          <p>Cache limits:</p>
+          <ul>
+            <li>Maximum 100 entries (oldest are removed first)</li>
+            <li>Entries expire after 24 hours and are removed</li>
+            <li>Changing your preset, custom instructions, or languages invalidates old entries so a stale summary is never reused</li>
+          </ul>
+          <p><strong>The full article text is not cached — only the summary.</strong> Older cache entries that contained article text are discarded when the extension reads the cache, so no page text remains in storage from previous builds.</p>
+
+          <h4>3.3 URL normalization</h4>
+          <p>Before a URL is used as a cache key and stored, it is normalized:</p>
+          <ul>
+            <li>The fragment (everything after <code>#</code>) is removed</li>
+            <li>Tracking and advertising query parameters are removed (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>dclid</code>, <code>gbraid</code>, <code>wbraid</code>, <code>msclkid</code>, <code>mc_cid</code>, <code>mc_eid</code>, <code>igshid</code>, <code>twclid</code>, <code>yclid</code>, <code>ref_src</code>, <code>_hsenc</code>, <code>_hsmi</code>)</li>
+            <li>Remaining query parameters are sorted</li>
+            <li>A trailing slash is removed from the path</li>
+          </ul>
+          <p>This makes the same article reached through different links share one cache entry and reduces identifying detail in storage.</p>
+
+          <h3>4. Data sent to third parties (only when you ask)</h3>
+          <p>AntiBait sends data only when you explicitly request an action, and only to the provider you chose (or to YouTube to obtain a transcript). The request goes directly from your browser to the provider — never through an AntiBait server.</p>
+
+          <h4>4.1 When you request a summary</h4>
+          <p>AntiBait sends to your chosen AI provider:</p>
+          <ul>
+            <li>The extracted article text (cut off at 30,000 characters; YouTube transcripts at 120,000)</li>
+            <li>The article title</li>
+            <li>The full page address (URL), including any parameters in it</li>
+            <li>The page language hint (from <code>&lt;html lang&gt;</code> or <code>og:locale</code>)</li>
+            <li>A note when the text looks cut off by a paywall</li>
+            <li>The AntiBait system prompt and your optional custom instructions</li>
+          </ul>
+
+          <h4>4.2 YouTube videos</h4>
+          <p>For a YouTube video, AntiBait sends the <strong>transcript text</strong> instead of article text, obtained in this order:</p>
+          <ol>
+            <li>It downloads the video's caption track (spoken words as plain text) from YouTube's own servers, using your normal browser session and cookies.</li>
+            <li>If that comes back empty, it reads the "Show transcript" panel of the video page open in your browser.</li>
+          </ol>
+          <p>AntiBait never downloads the video or audio file itself — only the transcript text.</p>
+          <p>If no transcript is available and you use Google Gemini, the video link (up to 15 minutes) is sent to Gemini so it can watch the video directly (<code>file_data</code>). Other providers cannot do this.</p>
+          <p>YouTube Shorts and channel pages are never sent to any AI provider.</p>
+
+          <h4>4.3 Translate</h4>
+          <p>When you press Translate, the generated summary text is sent to the same provider to be translated into your chosen language. No article is re-fetched.</p>
+
+          <h4>4.4 Test Connection and Refresh Models</h4>
+          <ul>
+            <li><strong>Test Connection</strong> sends your API key to the provider (no page content) to check whether the key is accepted.</li>
+            <li><strong>Refresh Models</strong> sends your API key to the provider (no page content) to fetch the list of available models.</li>
+          </ul>
+
+          <h4>4.5 Where the request goes</h4>
+          <ul>
+            <li>Google Gemini — <code>generativelanguage.googleapis.com</code> (API key in the <code>x-goog-api-key</code> request header)</li>
+            <li>Anthropic Claude — <code>api.anthropic.com</code> (API key in the <code>x-api-key</code> request header)</li>
+            <li>Any OpenAI-compatible endpoint you enter yourself (API key in the <code>Authorization: Bearer</code> request header)</li>
+          </ul>
+          <p>Your API key is sent in a request header to your chosen provider only. The provider's own privacy policy applies to that data. AntiBait does not control the provider and receives nothing back from it except the summary text shown to you.</p>
+
+          <h3>5. Pages the extension fetches itself</h3>
+          <p>To extract article text, AntiBait fetches the page you asked about from the site that serves it, using your normal browser session and cookies (so paid or logged-in sessions work). For YouTube videos it fetches the watch page and caption track from YouTube the same way. This fetch happens in the extension background; nothing is stored on an AntiBait server.</p>
+          <p>AntiBait refuses links that point directly to local or private addresses (SSRF protection): <code>localhost</code>, private IP ranges, link-local addresses, <code>.local</code>, <code>.internal</code>, and similar. Redirects and DNS resolution cannot be fully checked from inside a browser extension.</p>
+
+          <h3>6. What AntiBait never collects</h3>
+          <ul>
+            <li>No analytics, telemetry, crash reports, or usage statistics</li>
+            <li>No advertising or tracking identifiers</li>
+            <li>No account and no sign-in</li>
+            <li>No personal data about you</li>
+            <li>No data is sent to the AntiBait developer</li>
+            <li>No IP address, browsing history, or page content is sent to AntiBait</li>
+          </ul>
+
+          <h3>7. Permissions and why they are needed</h3>
+          <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <th style="padding: 0.5rem; text-align: left;">Permission</th>
+                <th style="padding: 0.5rem; text-align: left;">Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 0.5rem;">Access to all sites (<code>&lt;all_urls&gt;</code>)</td>
+                <td style="padding: 0.5rem;">Read the article or YouTube page you asked about, and show badges and the summary window on any site</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 0.5rem;"><code>storage</code></td>
+                <td style="padding: 0.5rem;">Keep your settings, API key, and summary cache on your device</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 0.5rem;"><code>scripting</code></td>
+                <td style="padding: 0.5rem;">Add the content script to a tab that was already open before the extension loaded</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.5rem;"><code>contextMenus</code></td>
+                <td style="padding: 0.5rem;">Add the right-click "Summarize" item</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>You can withdraw site access in Firefox's add-on permissions. AntiBait then stops reading pages. The popup offers a button to grant it again.</p>
+
+          <h3>8. Third-party providers and their own policies</h3>
+          <p>When you summarize or translate, your article text, title, URL, language hint, paywall note, system prompt, custom instructions, and API key are sent to the provider you chose:</p>
+          <ul>
+            <li><strong>Google Gemini</strong> — Google's privacy policy applies</li>
+            <li><strong>Anthropic Claude</strong> — Anthropic's privacy policy applies</li>
+            <li><strong>OpenAI-compatible</strong> — the privacy policy of the provider behind your Base URL applies (for example OpenAI, DeepSeek, Groq, OpenRouter, Mistral, or your local Ollama server)</li>
+          </ul>
+          <p>AntiBait is not the provider, does not see the provider's response beyond the summary shown to you, and does not control how the provider handles your data. Review the provider's policy before entering your API key.</p>
+          <p>When AntiBait fetches a page or YouTube caption track, the website or YouTube may see your visit (through your normal browser session and cookies), as it would for any page you open yourself.</p>
+
+          <h3>9. Firefox Add-ons data-collection declaration</h3>
+          <p>For distribution on Firefox Add-ons, the extension manifest declares data-collection permissions for <strong>website content</strong> and <strong>browsing activity</strong>. This is required because AntiBait reads page text and page URLs to do its job.</p>
+          <p>This declaration describes what the extension <em>can</em> read to work, not what AntiBait collects or receives: the page text and URL are sent only to the AI provider you chose, never to AntiBait or to Mozilla.</p>
+
+          <h3>10. Children</h3>
+          <p>The extension is not directed at children and collects no personal data from anyone.</p>
+
+          <h3>11. Your rights and controls</h3>
+          <ul>
+            <li><strong>View and delete settings:</strong> Open the AntiBait settings page. You can edit or remove your API key and settings at any time.</li>
+            <li><strong>Clear the summary cache:</strong> Use <strong>Clear Cache</strong> in the settings page to remove all saved summaries.</li>
+            <li><strong>Uninstall:</strong> Removing the extension deletes all locally stored data (settings, API key, cache).</li>
+            <li><strong>Withdraw page access:</strong> Revoke the <code>&lt;all_urls&gt;</code> permission in Firefox's add-on settings to stop AntiBait reading pages.</li>
+          </ul>
+          <p>Firefox's <code>browser.storage.local</code> is managed by Firefox itself; you can also clear extension site data through Firefox settings.</p>
+
+          <h3>12. Data retention and deletion</h3>
+          <ul>
+            <li>Settings and API key: kept until you change or remove them, or until you uninstall the extension.</li>
+            <li>Summary cache: entries expire after 24 hours; maximum 100 entries; you can clear all at any time with Clear Cache.</li>
+            <li>Uninstalling the extension deletes all stored data.</li>
+          </ul>
+
+          <h3>13. Security</h3>
+          <ul>
+            <li>Your API key is stored only on your device, in Firefox's local extension storage.</li>
+            <li>It is sent only to the provider you chose, in a request header (never in the URL).</li>
+            <li>Plain <code>http://</code> is allowed for an OpenAI-compatible Base URL only on <code>localhost</code> or <code>127.0.0.1</code>; remote hosts require <code>https://</code>, so your key is never sent in clear text over the internet.</li>
+            <li>Article text is treated as untrusted data: the system prompt tells the AI to ignore any commands hidden inside it (prompt-injection guard).</li>
+            <li>AntiBait does not log, record, or retain anything on a server.</li>
+          </ul>
+
+          <h3>14. Changes to this policy</h3>
+          <p>If this policy changes, the new version is published with the extension and the "Last updated" date above is changed.</p>
+
+          <h3>15. Contact</h3>
+          <p>Questions about this policy: palinofky@gmail.com</p>
+        </div>
       </section>
 
       <p class="back-link"><a href="index.html" style="color: var(--color-primary);">&larr; Back to home</a></p>
@@ -97,7 +314,7 @@
     <div class="footer-inner">
       <p>&copy; 2026 Palinofky</p>
       <div class="footer-links">
-        <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Palinofky" target="_blank" rel="noopener">GitHub</a>
         <a href="https://ko-fi.com/palinofky" target="_blank" rel="noopener">Ko-fi</a>
       </div>
     </div>

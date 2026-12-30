@@ -140,4 +140,23 @@
       });
     });
   }
+
+  // Expandable privacy policy
+  var privacyToggles = document.querySelectorAll('.privacy-toggle');
+  privacyToggles.forEach(function (toggle) {
+    var targetId = toggle.getAttribute('data-target');
+    var fullPolicy = document.getElementById(targetId);
+    if (!fullPolicy) {
+      return;
+    }
+    toggle.addEventListener('click', function () {
+      var isExpanded = fullPolicy.classList.toggle('expanded');
+      toggle.classList.toggle('expanded', isExpanded);
+      toggle.setAttribute('aria-expanded', isExpanded);
+      var btnText = toggle.querySelector('.privacy-toggle-text');
+      if (btnText) {
+        btnText.textContent = isExpanded ? 'Show less' : 'Show full policy';
+      }
+    });
+  });
 })();

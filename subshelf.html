@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://palinofky.github.io/subshelf.html" />
   <meta property="og:title" content="SubShelf — Palinofky" />
   <meta property="og:description" content="Firefox browser extension for organizing subscribed YouTube channels into categories." />
-  <meta property="og:image" content="https://palinofky.github.io/assets/images/palinofky-banner.png" />
+  <meta property="og:image" content="https://palinofky.github.io/assets/images/SubShelf-logo.png" />
   <meta property="og:site_name" content="Palinofky" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/palinofky-favicon-32.png">
@@ -35,7 +35,7 @@
           <a href="noteblock.html">NoteBlock</a>
           <a href="subshelf.html">SubShelf</a>
           <a href="antibait.html">AntiBait</a>
-          <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Palinofky" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="nav-tagline">SIMPLE | FUNCTIONAL | PRIVATE</div>
       </div>
@@ -58,11 +58,8 @@
 
       <section class="app-screenshots">
         <h2>Screenshots</h2>
-        <p class="placeholder-notice"><strong>Placeholder:</strong> Application screenshots will be added here.</p>
         <div class="screenshot-grid">
-          <div class="screenshot-placeholder">
-            <span class="image-fallback">Screenshot placeholder</span>
-          </div>
+          <img src="assets/images/SubShelf-logo.png" alt="SubShelf logo" class="site-image" />
         </div>
       </section>
 
@@ -74,8 +71,126 @@
 
       <section class="app-privacy">
         <h2>Privacy Policy</h2>
-        <p class="placeholder-notice"><strong>Placeholder:</strong> This privacy policy is not yet complete. The actual content will be added later.</p>
-        <p>No data collection, tracking, storage, or privacy practices are described in this placeholder.</p>
+        <div class="privacy-summary">
+          <h3>SubShelf — Privacy Policy at a glance</h3>
+          <p><strong>Last updated:</strong> 30 December 2026 | <strong>Platform:</strong> Firefox (Manifest V3) | <strong>Developer:</strong> Palinofky (community extension, no company)</p>
+          <p>SubShelf lets you sort your subscribed YouTube channels into custom categories and filter your subscriptions feed. Everything runs locally in your browser. <strong>No server, no cloud database, no third-party data sharing, no analytics, no tracking, no advertising.</strong></p>
+          <p><strong>What we store locally:</strong> Channel/category data, video cache (30-min expiry), optional YouTube API key (stored only in background script, never exported/backed up). <strong>Network requests:</strong> Only to YouTube (RSS) and YouTube Data API v3 (if you provide your own key). <strong>Your data never leaves your browser.</strong></p>
+        </div>
+        <button class="privacy-toggle" data-target="subshelf-privacy-full" aria-expanded="false" aria-controls="subshelf-privacy-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          <span class="privacy-toggle-text">Show full policy</span>
+        </button>
+        <div class="privacy-full" id="subshelf-privacy-full">
+          <p><strong>Last updated:</strong> 30 December 2026</p>
+          <p><strong>Policy version:</strong> 1.0</p>
+          <p><strong>Extension:</strong> SubShelf</p>
+          <p><strong>Extension ID:</strong> subshelf@local.addon</p>
+          <p><strong>Platform:</strong> Firefox (Manifest V3)</p>
+          <p><strong>Developer:</strong> SubShelf (community extension, no company)</p>
+
+          <h3>1. Introduction</h3>
+          <p>This Privacy Policy explains what data the <strong>SubShelf</strong> extension processes, how it handles that data, and why no personal data ever leaves your device.</p>
+          <p>SubShelf is a Firefox extension that lets you sort your subscribed YouTube channels into custom categories and filter your subscriptions feed by them. Everything runs locally in your browser. The extension has no server, uses no cloud database, sends no data to any third party, and contains no analytics, tracking, or advertising.</p>
+
+          <h3>2. What data the extension collects</h3>
+          <p>The extension <strong>does not collect, store on a server, or send any personal data</strong>. What is stored locally in your browser is only the configuration you create yourself:</p>
+          <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <th style="padding: 0.5rem; text-align: left;">Category</th>
+                <th style="padding: 0.5rem; text-align: left;">Where it is stored</th>
+                <th style="padding: 0.5rem; text-align: left;">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 0.5rem;">Channels and categories</td>
+                <td style="padding: 0.5rem;"><code>browser.storage.local</code> (key <code>local:appData</code>)</td>
+                <td style="padding: 0.5rem;">List of your subscribed channels, their titles, handles (<code>@name</code>), avatars, category assignments, subscription status, and last-seen timestamps.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 0.5rem;">Video cache</td>
+                <td style="padding: 0.5rem;"><code>browser.storage.local</code> (key <code>local:videoCache</code>)</td>
+                <td style="padding: 0.5rem;">Loaded videos for selected channels (title, publication date, thumbnail, view count) so the feed can display data quickly. Cache expires after 30 minutes and is refreshed on demand.</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.5rem;">User settings</td>
+                <td style="padding: 0.5rem;"><code>browser.storage.local</code> (key <code>local:settings</code>)</td>
+                <td style="padding: 0.5rem;">Optional YouTube Data API v3 key and custom feed text color.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>None of this data ever leaves your computer. Backup export and import (JSON) are performed manually by you, and the backup file remains solely in your possession.</p>
+
+          <h3>3. Optional YouTube Data API v3 key</h3>
+          <p>SubShelf works without an API key (it uses public YouTube RSS feeds instead). If you do not want to use an API key, simply do not enter one.</p>
+          <p>If you choose to enter a key:</p>
+          <ul>
+            <li>you enter the key yourself in the extension settings;</li>
+            <li>the key is stored only in your browser's local storage (<code>local:settings</code>);</li>
+            <li><strong>it never leaves the extension's background script</strong>;</li>
+            <li>the key <strong>is not saved in backups</strong>, not exported, not sent to content scripts, and never appears in error messages or logs;</li>
+            <li>the key is used only to call the YouTube Data API v3 (to fetch videos from your subscribed channels and to test the key's validity);</li>
+            <li>all API requests are sent with <code>credentials: 'omit'</code>, meaning without your Google cookies or login credentials.</li>
+          </ul>
+          <p>If you remove the key, the extension deletes it from local storage and continues running in API-key-free mode (RSS).</p>
+
+          <h3>4. How data is used</h3>
+          <p>Data is used exclusively to run the extension:</p>
+          <ul>
+            <li>display and sort your subscribed channels into categories;</li>
+            <li>load videos from selected channels and display them in a custom grid on the subscriptions feed;</li>
+            <li>optionally: load videos via the YouTube Data API v3 if you have provided your own API key.</li>
+          </ul>
+          <p>The extension <strong>contains no analytics, tracking, or advertising</strong> and creates no user profiles.</p>
+
+          <h3>5. Sharing of data</h3>
+          <p>Your data is <strong>never made available to any third party</strong>. The extension has no server and sends no data anywhere outside your browser.</p>
+          <p>The only network requests the extension makes are:</p>
+          <ul>
+            <li><code>https://www.youtube.com/*</code> — reading public YouTube content (subscriptions page and RSS feeds), within the scope of your own YouTube login in the browser;</li>
+            <li><code>https://www.googleapis.com/*</code> — calls to the YouTube Data API v3, only if you have provided your own API key.</li>
+          </ul>
+          <p>None of these requests send your personal data to the extension developer.</p>
+
+          <h3>6. Storage and security</h3>
+          <ul>
+            <li>All data is stored only in your Firefox local storage (<code>browser.storage.local</code>).</li>
+            <li>The extension does not use <code>storage.sync</code>, so data is not synchronized across devices via your Firefox account.</li>
+            <li>The API key is never saved in backups, never exported, and never appears in error messages.</li>
+            <li>The extension uses no remote code and no <code>eval</code>.</li>
+          </ul>
+          <p>Data security also depends on the security of your device and access to your Firefox profile directory.</p>
+
+          <h3>7. Data retention</h3>
+          <p>Data is kept as long as you have the extension installed and do not delete it. You can delete it at any time:</p>
+          <ul>
+            <li>remove categories, channels, and settings in the extension settings;</li>
+            <li>uninstall the extension entirely (Firefox clears the extension's local storage on uninstall);</li>
+            <li>export data to a JSON file and import it back later (your own local backup only).</li>
+          </ul>
+
+          <h3>8. Your rights</h3>
+          <p>Because the extension collects no personal data and all data remains only in your browser, you have full control over it:</p>
+          <ul>
+            <li>you can edit, export, or delete the data at any time;</li>
+            <li>you can uninstall the extension, which deletes all its local data;</li>
+            <li>you can remove the optional API key at any time in the settings.</li>
+          </ul>
+
+          <h3>9. Children</h3>
+          <p>The extension is for users of YouTube (age 13+ in most regions) and does not knowingly collect personal data from children under 13.</p>
+
+          <h3>10. Changes to this policy</h3>
+          <p>If this policy changes, the updated version will be available together with the extension on addons.mozilla.org. We recommend reviewing it occasionally.</p>
+
+          <h3>11. Contact</h3>
+          <p>If you have questions about this policy or about data processing by the SubShelf extension, you can contact the developer at:</p>
+          <p><strong>palinofky@gmail.com</strong></p>
+          <p>or via the extension's page on addons.mozilla.org.</p>
+          <p><em>This Privacy Policy is part of the SubShelf extension documentation and belongs to its distribution on addons.mozilla.org.</em></p>
+        </div>
       </section>
 
       <p class="back-link"><a href="index.html" style="color: var(--color-primary);">&larr; Back to home</a></p>
@@ -93,7 +208,7 @@
     <div class="footer-inner">
       <p>&copy; 2026 Palinofky</p>
       <div class="footer-links">
-        <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Palinofky" target="_blank" rel="noopener">GitHub</a>
         <a href="https://ko-fi.com/palinofky" target="_blank" rel="noopener">Ko-fi</a>
       </div>
     </div>

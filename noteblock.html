@@ -35,7 +35,7 @@
           <a href="noteblock.html">NoteBlock</a>
           <a href="subshelf.html">SubShelf</a>
           <a href="antibait.html">AntiBait</a>
-          <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Palinofky" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="nav-tagline">SIMPLE | FUNCTIONAL | PRIVATE</div>
       </div>
@@ -59,9 +59,9 @@
         <h2>Screenshots</h2>
         <div class="carousel">
           <div class="carousel-track">
-            <img src="assets/images/noteblock-main.jpg" alt="NoteBlock main window" class="carousel-slide" data-placeholder />
-            <img src="assets/images/noteblock-app.jpg" alt="NoteBlock app view" class="carousel-slide" data-placeholder />
-            <img src="assets/images/noteblock-categories.jpg" alt="NoteBlock categories" class="carousel-slide" data-placeholder />
+            <img src="assets/images/noteblock-main.jpg" alt="NoteBlock main window" class="carousel-slide" />
+            <img src="assets/images/noteblock-app.jpg" alt="NoteBlock app view" class="carousel-slide" />
+            <img src="assets/images/noteblock-categories.jpg" alt="NoteBlock categories" class="carousel-slide" />
           </div>
           <button class="carousel-btn carousel-prev" aria-label="Previous screenshot">&#10094;</button>
           <button class="carousel-btn carousel-next" aria-label="Next screenshot">&#10095;</button>
@@ -84,74 +84,87 @@
 
       <section class="app-privacy">
         <h2>Privacy Policy</h2>
-        <p><strong>Effective date:</strong> December 29, 2026</p>
-        <p><strong>App:</strong> NoteBlock (version 2.0.0)</p>
-        <p><strong>Developer:</strong> Palinofky</p>
-        <p>NoteBlock is a simple, fast desktop app for personal notes on Windows. It is a <strong>single, portable `.exe` that runs entirely on your computer</strong>. It never sends your notes anywhere, it does not need an internet connection, and it does not create any user account.</p>
-        <h3>1. What data is stored</h3>
-        <p>NoteBlock stores only what <strong>you</strong> write into it:</p>
-        <ul>
-          <li><strong>Notes</strong> — title, note content (HTML), the tag the note belongs to, and when the note was created and last edited.</li>
-          <li><strong>Tags</strong> — tag names and tag colors, used to categorize and filter your notes.</li>
-        </ul>
-        <p>This data is saved to a file called <strong>`notes.json`</strong> in the app's data folder. Every time you edit a note, the change is saved automatically (with a short delay). When you close the app, the editor saves one final time before the window closes.</p>
-        <h3>2. Where your data is stored</h3>
-        <p>Your data never leaves your device. The app looks for a writable folder in this order:</p>
-        <ol>
-          <li>The folder next to `NoteBlock.exe` (portable layout — `notes.json`, `backups/`, `webview/` all live beside the exe).</li>
-          <li>`Documents\NoteBlock`, if the folder next to the exe cannot be written to.</li>
-          <li>The Windows app data directory, as a last resort.</li>
-        </ol>
-        <p>In development builds, the location can be overridden with the `NOTEBLOCK_DATA_DIR` environment variable.</p>
-        <p>You can see exactly which folder is in use by clicking the <strong>Folder</strong> button in the bottom-left corner of the app, or from the status bar.</p>
-        <p>The WebView2 runtime that renders the app keeps its own user data in a `webview/` folder next to your notes, so nothing is written to `%LOCALAPPDATA%`.</p>
-        <h3>3. What we do NOT collect</h3>
-        <p>The developer of NoteBlock collects <strong>nothing</strong>. Specifically:</p>
-        <ul>
-          <li><strong>No telemetry or analytics</strong> — there are no tracking scripts, no analytics services, and no crash reports sent anywhere.</li>
-          <li><strong>No accounts</strong> — there is no registration, login, or user profile.</li>
-          <li><strong>No network requests</strong> — the app makes no internet connections. Its content security policy allows no remote resources, and the webview can only load the app's own files.</li>
-          <li><strong>No cookies, no local storage identifiers, no advertising IDs.</strong></li>
-        </ul>
-        <p>The only data that exists is the `notes.json` file and its backups, which live on your computer under your control.</p>
-        <h3>4. Backups</h3>
-        <p>Each time NoteBlock starts, it creates one backup of `notes.json` in a `backups/` subfolder, named `notes-YYYY-MM-DD_HH-MM-SS.json`. The app keeps the <strong>newest 10 backups</strong> and removes older ones automatically. Backups are stored in the same data folder as your notes.</p>
-        <h3>5. Links in notes</h3>
-        <p>You can add web links (`http://` or `https://`) to your notes. When you `Ctrl`+click a link, NoteBlock opens it in your default system browser. Before opening, the app checks that:</p>
-        <ul>
-          <li>the link uses `http` or `https` only,</li>
-          <li>it contains no user name or password,</li>
-          <li>it is not longer than 8,192 characters.</li>
-        </ul>
-        <p>Links never open inside the NoteBlock window, and the app window never navigates to an external website.</p>
-        <h3>6. Third-party components</h3>
-        <p>NoteBlock uses:</p>
-        <ul>
-          <li><strong>Tauri</strong> and <strong>Microsoft Edge WebView2</strong> to render its user interface locally on your computer. WebView2 is part of Windows (or installed separately) and runs locally; NoteBlock itself sends no data through it.</li>
-          <li><strong>tauri-plugin-opener</strong> — used only by the app itself to open your data folder or an external link in the system browser. This runs in the app backend; the frontend cannot use it to access your files.</li>
-        </ul>
-        <p>No other third-party code receives your data.</p>
-        <h3>7. Security of your data</h3>
-        <ul>
-          <li>Note HTML is sanitized through a tag/attribute allowlist before it is displayed or saved (scripts, `on*` attributes, and `javascript:` links are removed). Sanitization happens when notes are loaded, pasted, and saved.</li>
-          <li>Saving is atomic: the app writes a temporary file, flushes it to disk, and only then replaces `notes.json`, so a crash cannot leave you with a half-written file.</li>
-          <li>If `notes.json` exists but cannot be read, the app moves it aside as `notes.corrupt-<timestamp>.json` and never overwrites it.</li>
-          <li>All data passing between the app interface and the backend is validated in Rust; the frontend can only call seven specific commands (`load_data`, `save_data`, `open_folder`, `open_link`, `close_window`, `flush_done`, `app_ready`).</li>
-        </ul>
-        <h3>8. Your rights and control</h3>
-        <p>Because your notes live in a plain `notes.json` file next to the app (or in the fallback folder), you can:</p>
-        <ul>
-          <li><strong>Read or export your data</strong> at any time — open `notes.json` in any text editor.</li>
-          <li><strong>Delete your data</strong> — close NoteBlock, then delete `notes.json` and the `backups/` folder. The app will start with fresh default data on the next launch.</li>
-          <li><strong>Move your data</strong> — copy `notes.json` and `backups/` to another computer and run `NoteBlock.exe` there; the app will pick up the file next to the exe.</li>
-        </ul>
-        <h3>9. Children</h3>
-        <p>NoteBlock is not directed at children under 13, and the developer does not knowingly collect any personal information from anyone.</p>
-        <h3>10. Changes to this policy</h3>
-        <p>If this policy changes, the updated version will be published with the app. Since NoteBlock works offline and collects no data, changes to this policy only describe how the app handles your locally stored data.</p>
-        <h3>11. Contact</h3>
-        <p>If you have questions about this privacy policy or about your data, contact the developer through the repository where NoteBlock is published.</p>
-        <p><em>This policy describes NoteBlock version 2.0.0. It covers the app's own behavior only; it does not cover third-party websites you may visit by clicking links inside your notes.</em></p>
+        <div class="privacy-summary">
+          <h3>NoteBlock — Privacy Policy at a glance</h3>
+          <p><strong>Effective date:</strong> December 29, 2026 | <strong>App:</strong> NoteBlock (version 2.0.0) | <strong>Developer:</strong> Palinofky</p>
+          <p>NoteBlock is a simple, fast desktop app for personal notes on Windows. It is a <strong>single, portable `.exe` that runs entirely on your computer</strong>. It never sends your notes anywhere, it does not need an internet connection, and it does not create any user account.</p>
+          <p><strong>What we store:</strong> Only your notes and tags in a local `notes.json` file. <strong>What we never collect:</strong> No telemetry, no accounts, no network requests, no cookies, no tracking.</p>
+        </div>
+        <button class="privacy-toggle" data-target="noteblock-privacy-full" aria-expanded="false" aria-controls="noteblock-privacy-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          <span class="privacy-toggle-text">Show full policy</span>
+        </button>
+        <div class="privacy-full" id="noteblock-privacy-full">
+          <p><strong>Effective date:</strong> December 29, 2026</p>
+          <p><strong>App:</strong> NoteBlock (version 2.0.0)</p>
+          <p><strong>Developer:</strong> Palinofky</p>
+          <p>NoteBlock is a simple, fast desktop app for personal notes on Windows. It is a <strong>single, portable `.exe` that runs entirely on your computer</strong>. It never sends your notes anywhere, it does not need an internet connection, and it does not create any user account.</p>
+          <h3>1. What data is stored</h3>
+          <p>NoteBlock stores only what <strong>you</strong> write into it:</p>
+          <ul>
+            <li><strong>Notes</strong> — title, note content (HTML), the tag the note belongs to, and when the note was created and last edited.</li>
+            <li><strong>Tags</strong> — tag names and tag colors, used to categorize and filter your notes.</li>
+          </ul>
+          <p>This data is saved to a file called <strong>`notes.json`</strong> in the app's data folder. Every time you edit a note, the change is saved automatically (with a short delay). When you close the app, the editor saves one final time before the window closes.</p>
+          <h3>2. Where your data is stored</h3>
+          <p>Your data never leaves your device. The app looks for a writable folder in this order:</p>
+          <ol>
+            <li>The folder next to `NoteBlock.exe` (portable layout — `notes.json`, `backups/`, `webview/` all live beside the exe).</li>
+            <li>`Documents\NoteBlock`, if the folder next to the exe cannot be written to.</li>
+            <li>The Windows app data directory, as a last resort.</li>
+          </ol>
+          <p>In development builds, the location can be overridden with the `NOTEBLOCK_DATA_DIR` environment variable.</p>
+          <p>You can see exactly which folder is in use by clicking the <strong>Folder</strong> button in the bottom-left corner of the app, or from the status bar.</p>
+          <p>The WebView2 runtime that renders the app keeps its own user data in a `webview/` folder next to your notes, so nothing is written to `%LOCALAPPDATA%`.</p>
+          <h3>3. What we do NOT collect</h3>
+          <p>The developer of NoteBlock collects <strong>nothing</strong>. Specifically:</p>
+          <ul>
+            <li><strong>No telemetry or analytics</strong> — there are no tracking scripts, no analytics services, and no crash reports sent anywhere.</li>
+            <li><strong>No accounts</strong> — there is no registration, login, or user profile.</li>
+            <li><strong>No network requests</strong> — the app makes no internet connections. Its content security policy allows no remote resources, and the webview can only load the app's own files.</li>
+            <li><strong>No cookies, no local storage identifiers, no advertising IDs.</strong></li>
+          </ul>
+          <p>The only data that exists is the `notes.json` file and its backups, which live on your computer under your control.</p>
+          <h3>4. Backups</h3>
+          <p>Each time NoteBlock starts, it creates one backup of `notes.json` in a `backups/` subfolder, named `notes-YYYY-MM-DD_HH-MM-SS.json`. The app keeps the <strong>newest 10 backups</strong> and removes older ones automatically. Backups are stored in the same data folder as your notes.</p>
+          <h3>5. Links in notes</h3>
+          <p>You can add web links (`http://` or `https://`) to your notes. When you `Ctrl`+click a link, NoteBlock opens it in your default system browser. Before opening, the app checks that:</p>
+          <ul>
+            <li>the link uses `http` or `https` only,</li>
+            <li>it contains no user name or password,</li>
+            <li>it is not longer than 8,192 characters.</li>
+          </ul>
+          <p>Links never open inside the NoteBlock window, and the app window never navigates to an external website.</p>
+          <h3>6. Third-party components</h3>
+          <p>NoteBlock uses:</p>
+          <ul>
+            <li><strong>Tauri</strong> and <strong>Microsoft Edge WebView2</strong> to render its user interface locally on your computer. WebView2 is part of Windows (or installed separately) and runs locally; NoteBlock itself sends no data through it.</li>
+            <li><strong>tauri-plugin-opener</strong> — used only by the app itself to open your data folder or an external link in the system browser. This runs in the app backend; the frontend cannot use it to access your files.</li>
+          </ul>
+          <p>No other third-party code receives your data.</p>
+          <h3>7. Security of your data</h3>
+          <ul>
+            <li>Note HTML is sanitized through a tag/attribute allowlist before it is displayed or saved (scripts, `on*` attributes, and `javascript:` links are removed). Sanitization happens when notes are loaded, pasted, and saved.</li>
+            <li>Saving is atomic: the app writes a temporary file, flushes it to disk, and only then replaces `notes.json`, so a crash cannot leave you with a half-written file.</li>
+            <li>If `notes.json` exists but cannot be read, the app moves it aside as `notes.corrupt-<timestamp>.json` and never overwrites it.</li>
+            <li>All data passing between the app interface and the backend is validated in Rust; the frontend can only call seven specific commands (`load_data`, `save_data`, `open_folder`, `open_link`, `close_window`, `flush_done`, `app_ready`).</li>
+          </ul>
+          <h3>8. Your rights and control</h3>
+          <p>Because your notes live in a plain `notes.json` file next to the app (or in the fallback folder), you can:</p>
+          <ul>
+            <li><strong>Read or export your data</strong> at any time — open `notes.json` in any text editor.</li>
+            <li><strong>Delete your data</strong> — close NoteBlock, then delete `notes.json` and the `backups/` folder. The app will start with fresh default data on the next launch.</li>
+            <li><strong>Move your data</strong> — copy `notes.json` and `backups/` to another computer and run `NoteBlock.exe` there; the app will pick up the file next to the exe.</li>
+          </ul>
+          <h3>9. Children</h3>
+          <p>NoteBlock is not directed at children under 13, and the developer does not knowingly collect any personal information from anyone.</p>
+          <h3>10. Changes to this policy</h3>
+          <p>If this policy changes, the updated version will be published with the app. Since NoteBlock works offline and collects no data, changes to this policy only describe how the app handles your locally stored data.</p>
+          <h3>11. Contact</h3>
+          <p>If you have questions about this privacy policy or about your data, contact the developer through the repository where NoteBlock is published, or email:</p>
+          <p><strong>palinofky@gmail.com</strong></p>
+          <p><em>This policy describes NoteBlock version 2.0.0. It covers the app's own behavior only; it does not cover third-party websites you may visit by clicking links inside your notes.</em></p>
+        </div>
       </section>
 
       <p class="back-link"><a href="index.html" style="color: var(--color-primary);">&larr; Back to home</a></p>
@@ -169,7 +182,7 @@
     <div class="footer-inner">
       <p>&copy; 2026 Palinofky</p>
       <div class="footer-links">
-        <a href="https://github.com/paloper" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Palinofky" target="_blank" rel="noopener">GitHub</a>
         <a href="https://ko-fi.com/palinofky" target="_blank" rel="noopener">Ko-fi</a>
       </div>
     </div>
